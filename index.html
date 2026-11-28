@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>NiMo - Party App</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#000;overflow:hidden}
+.app{width:100%;max-width:420px;height:100vh;margin:auto;position:relative;overflow:hidden;background:#fff}
+#splash{position:absolute;inset:0;background:linear-gradient(180deg,#FFE95A,#FFF3A0 40%,#FFFDEA 70%,#fff);display:flex;flex-direction:column;align-items:center;justify-content:space-between;z-index:100;transition:opacity .5s}
+#splash.hide{opacity:0;pointer-events:none}
+.sun{position:absolute;top:-40px;right:-30px;width:190px;height:190px;background:#FFD93D;border-radius:50%;opacity:.55}
+.center{margin-top:70px;text-align:center;position:relative;z-index:2}
+.hi-box{background:#FFC800;padding:10px 24px;border-radius:12px;font-size:38px;font-weight:900;transform:rotate(-6deg);display:inline-block;position:absolute;left:10px;top:0;z-index:5}
+.char{width:270px;height:270px;position:relative;margin-top:20px}
+.heart{position:absolute;top:-10px;left:50%;transform:translateX(-50%);font-size:42px;color:#FF7A00}
+.hair{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:130px;height:65px;background:#FF7A00;border-radius:60px 60px 0 0}
+.char-body{width:250px;height:230px;background:#FFC91F;border-radius:50%;margin:35px auto 0;position:relative}
+.eye{position:absolute;top:85px;width:44px;height:58px;background:#fff;border-radius:50%;overflow:hidden}
+.eye:after{content:"";position:absolute;top:6px;left:7px;width:30px;height:42px;background:#000;border-radius:50%}
+.eye.l{left:45px}.eye.r{right:45px}
+.mouth{position:absolute;top:150px;left:50%;transform:translateX(-50%);font-size:30px;font-weight:900}
+.planet{width:330px;height:170px;background:#FFE066;border-radius:50%;margin-top:-55px}
+.rings{position:absolute;bottom:265px;left:50%;transform:translateX(-50%) rotate(-10deg);width:410px;height:85px;border:3px solid #FFE066;border-radius:50%}
+.logo{margin-bottom:70px;display:flex;align-items:center;gap:12px}
+.logo-icon{width:64px;height:64px;background:#FFC91F;border-radius:17px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.logo-icon:before{content:"";width:40px;height:40px;background:#000;border-radius:50%;position:absolute;top:8px}
+.logo-icon:after{content:"";width:28px;height:28px;background:#FFC91F;border-radius:50%;position:absolute;bottom:-2px}
+.logo-eyes{position:relative;z-index:2;display:flex;gap:6px;margin-top:-12px}.logo-eyes i{width:7px;height:7px;background:#FFC91F;border-radius:50%;display:block}
+.logo-text{font-size:50px;font-weight:900}
+.logo-text span{color:#FF7A00}
+#main{display:flex;flex-direction:column;height:100%}
+.topbar{padding:10px 12px;display:flex;align-items:center;gap:8px;background:#fff}
+.topbar input{flex:1;background:#eee;border:none;padding:9px 14px;border-radius:20px;outline:none;font-size:13px}
+.avatar{width:36px;height:36px;border-radius:50%;background:#FFC91F;display:flex;align-items:center;justify-content:center;font-weight:900;cursor:pointer;position:relative}
+.avatar.vip:after{content:"👑";position:absolute;top:-8px;right:-6px;font-size:14px}
+.coin-pill{background:#FFF3CD;padding:5px 10px;border-radius:20px;font-size:13px;font-weight:800;border:1px solid #FFC91F;cursor:pointer}
+.tabs{display:flex;gap:18px;padding:6px 14px;background:#fff;font-size:14px}.tabs b{border-bottom:3px solid #FFC91F;padding-bottom:4px}
+.banner{margin:10px 14px;background:linear-gradient(90deg,#FF8A00,#FFC91F);border-radius:14px;padding:14px;color:#fff;display:flex;justify-content:space-between;align-items:center}
+.banner button{background:#fff;border:none;padding:8px 14px;border-radius:20px;font-weight:800;font-size:12px}
+.vip-banner{margin:0 14px 10px;background:linear-gradient(90deg,#FFD700,#FFAA00,#FF6B00);border-radius:14px;padding:12px;color:#fff;display:flex;justify-content:space-between;align-items:center}
+.vip-banner button{background:#000;color:#FFD700;border:none;padding:8px 12px;border-radius:20px;font-weight:800;font-size:12px}
+.rooms{flex:1;overflow-y:auto;padding:4px 14px 10px;background:#F7F7F7}
+.room-card{background:#fff;border-radius:14px;padding:10px;margin-bottom:10px;display:flex;gap:10px;align-items:center;cursor:pointer}
+.room-card img{width:52px;height:52px;border-radius:12px;object-fit:cover}
+.live{margin-left:auto;background:#FF3B30;color:#fff;font-size:11px;padding:4px 8px;border-radius:20px}
+#party{display:none;flex-direction:column;height:100%;background:linear-gradient(180deg,#1a1a6e,#0d0d3d 55%,#2a0a5e);color:#fff;position:relative}
+#party.active{display:flex}
+.p-top{padding:12px;display:flex;align-items:center;gap:10px}
+.p-level{width:36px;height:36px;background:#888;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);display:flex;align-items:center;justify-content:center;font-weight:bold}
+.p-title{flex:1}.p-title h1{font-size:17px}.p-title p{font-size:11px;color:#ccc}
+.p-badge{position:absolute;top:58px;left:12px;background:#ff7b00;padding:4px 12px;border-radius:20px;font-size:12px}
+.p-seats{padding:18px 14px;display:grid;grid-template-columns:repeat(5,1fr);gap:16px 8px;justify-items:center}
+.p-seat{width:56px;height:56px;border-radius:50%;background:#0005;border:2px solid #ffffff22;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:22px;position:relative}
+.p-seat.vip{border:3px solid #FFD700;box-shadow:0 0 12px #FFD700}
+.p-seat img{width:100%;height:100%;object-fit:cover}
+.chat{flex:1;padding:10px;display:flex;flex-direction:column;gap:8px;justify-content:flex-end;overflow:hidden}
+.msg{background:#ffffff15;padding:9px;border-radius:10px;font-size:13px}
+.p-bottom{padding:10px;display:flex;align-items:center;gap:8px;background:#0005}
+.p-bottom input{flex:1;padding:10px;border-radius:20px;border:none;background:#ffffff22;color:#fff;outline:none}
+.p-bottom button{border:none;background:none;color:#fff;font-size:22px}
+#admin{display:none;flex-direction:column;height:100%;background:#F2F2F7;overflow-y:auto}
+#admin.active{display:flex}
+.a-head{background:#111;color:#fff;padding:16px;display:flex;justify-content:space-between;align-items:center}
+.a-head button{background:#FF3B30;color:#fff;border:none;padding:8px 14px;border-radius:20px;font-weight:bold}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}
+.stat{background:#fff;border-radius:14px;padding:14px;text-align:center}
+.stat b{font-size:20px;display:block}.stat span{font-size:12px;color:#888}
+.a-tabs{display:flex;gap:6px;padding:0 12px;overflow-x:auto}
+.a-tabs button{flex:1;min-width:80px;padding:10px;border:none;border-radius:20px;background:#ddd;font-weight:700;font-size:12px;white-space:nowrap}
+.a-tabs button.on{background:#111;color:#fff}
+.a-box{padding:12px}
+.a-card{background:#fff;border-radius:14px;padding:12px;margin-bottom:10px}
+.a-card-top{display:flex;gap:10px;align-items:center}
+.a-card img{width:44px;height:44px;border-radius:50%}
+.a-card .info{flex:1}.a-card .info b{font-size:14px}.a-card .info p{font-size:12px;color:#888}
+.coin-row{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.vip-badge{background:linear-gradient(90deg,#FFD700,#FFAA00);color:#000;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:900}
+.btn{border:none;padding:7px 10px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer}
+.btn-coin{background:#FFC91F;color:#000}.btn-minus{background:#FF3B30;color:#fff}.btn-vip{background:linear-gradient(90deg,#FFD700,#FFAA00);color:#000}.btn-vip-off{background:#eee}.btn-coin2{background:#FFE066;color:#000}.btn-coin3{background:#FF8A00;color:#fff}.btn-custom{background:#34C759;color:#fff}
+.btn-ban{background:#FF3B30;color:#fff}.btn-kick{background:#FF9500;color:#fff}.btn-edit{background:#007AFF;color:#fff}.btn-del{background:#eee}.btn-add{background:#34C759;color:#fff;padding:10px 16px;font-size:14px;width:100%}
+.a-form{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px}
+.a-form input,.a-form select{width:100%;padding:10px;margin-bottom:8px;border:1px solid #ddd;border-radius:10px;outline:none}
+.bottom-nav{display:flex;justify-content:space-around;padding:10px;background:#fff;border-top:1px solid #eee;font-size:11px;text-align:center}
+.bottom-nav div{cursor:pointer;color:#888}.bottom-nav div.on{color:#FF8A00;font-weight:800}
+.modal{display:none;position:absolute;inset:0;background:#0008;z-index:300;align-items:center;justify-content:center}
+.modal.show{display:flex}
+.m-box{background:#fff;width:88%;border-radius:20px;padding:20px;text-align:center;max-height:85vh;overflow-y:auto}
+.m-box input,.m-box select{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin:8px 0;text-align:center;font-size:16px;font-weight:800}
+.topup-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.topup-card{border:2px solid #FFC91F;border-radius:14px;padding:12px;cursor:pointer;background:#FFFDEA}
+.topup-card.sel{border-color:#FF8A00;background:#FFC91F}
+.topup-card b{font-size:16px;display:block}.topup-card span{font-size:12px;color:#666}
+.gift-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.gift-item{background:#F7F7F7;border-radius:12px;padding:10px;text-align:center;cursor:pointer;border:2px solid transparent}
+.gift-item.sel{border-color:#FFC91F;background:#FFF3CD}
+</style>
+</head>
+<body>
+<div class="app">
+  <div id="splash" onclick="enterApp()"><div class="sun"></div><div class="center"><div style="position:relative"><div class="hi-box">Hi</div><div class="char"><div class="heart">♥</div><div class="hair"></div><div class="char-body"><div class="eye l"></div><div class="eye r"></div><div class="mouth">‿</div></div></div></div><div class="planet"></div></div><div class="rings"></div><div style="font-size:12px;background:#0002;padding:6px 14px;border-radius:20px;position:absolute;bottom:170px">👆 Tap para pumasok sa NiMo</div><div class="logo"><div class="logo-icon"><div class="logo-eyes"><i></i><i></i></div></div><div class="logo-text">Ni<span>Mo</span></div></div></div>
+
+  <div id="main">
+    <div class="topbar"><div class="avatar" id="mainAvatar" onclick="openLogin()">😊</div><input placeholder="Search room, user..."><div class="coin-pill" onclick="openTopup()">🪙 <span id="myCoins">1,250</span> +</div><span onclick="openTopup()">💎</span></div>
+    <div class="tabs"><b>For You</b><span>Party</span><span>Live</span><span onclick="showLeaderboard()">🏆 Top</span></div>
+    <div class="vip-banner" id="vipBanner"><div><b>👑 Become VIP in NiMo!</b><p style="font-size:12px">Golden badge + 2x coins + VIP seat</p></div><button onclick="openTopup()">GET VIP</button></div>
+    <div class="banner"><div><h3>🎉 Welcome to NiMo!</h3><p>Join party room & earn coins</p></div><button onclick="openParty()">JOIN NOW</button></div>
+    <div class="rooms" id="roomList"></div>
+    <div class="bottom-nav"><div class="on">🏠<br>Home</div><div onclick="openParty()">🎤<br>Party</div><div onclick="openGiftShop()">🎁<br>Gifts</div><div onclick="openLogin()">👑<br>Admin</div></div>
+  </div>
+
+  <div id="party">
+    <div class="p-top"><div class="p-level">1</div><div class="p-title"><h1>PARTY ROOM 😊</h1><p>ID:1934749 • NiMo • <span id="partyVipLabel"></span></p></div><div style="font-size:20px">🏳️ ↗️ <span onclick="closeParty()" style="cursor:pointer">✕</span></div></div>
+    <div class="p-badge">🏆 130</div>
+    <div class="p-seats" id="partySeats"></div>
+    <p style="text-align:center;font-size:12px">🚩 ABA • 🪙 <span id="partyCoins">1,250</span> <span id="partyVipBadge"></span></p>
+    <div class="chat" id="chatBox"><div class="msg">Welcome to NiMo Voice Room. Please respect each other.</div><div class="msg">⬆️ <b style="color:#ffcc00">izana</b> is coming</div></div>
+    <div class="p-bottom"><button>🔊</button><button>🎙️</button><input id="chatInput" placeholder="Type a me..." onkeypress="if(event.key==='Enter')sendMsg()"><button>😝</button><button onclick="openGiftShop()">🎁</button><button>☰</button></div>
+  </div>
+
+  <div id="admin">
+    <div class="a-head"><div><h2>👑 NiMo Admin Panel</h2><p>Boss Admin • All Controls</p></div><button onclick="logoutAdmin()">Logout ✕</button></div>
+    <div class="stats"><div class="stat"><b id="statUsers">1,248</b><span>Total Users</span></div><div class="stat"><b id="statRooms">5</b><span>Active Rooms</span></div><div class="stat"><b id="statCoins">₱12,450</b><span>Coins Given</span></div><div class="stat"><b id="statRevenue">₱8,999</b><span>Top-Up Revenue</span></div></div>
+    <div class="a-tabs"><button class="on" id="tabUsers" onclick="switchTab('users')">👥 Users</button><button id="tabRooms" onclick="switchTab('rooms')">🎤 Rooms</button><button id="tabVip" onclick="switchTab('vip')">👑 VIP</button><button id="tabTopup" onclick="switchTab('topup')">💰 TopUp</button><button id="tabCreate" onclick="switchTab('create')">➕ Create</button></div>
+    <div class="a-box" id="adminContent"></div>
+    <button onclick="backToHome()" style="margin:0 12px 20px;padding:12px;border:none;background:#111;color:#fff;border-radius:14px;font-weight:bold">⬅️ Back to NiMo App</button>
+  </div>
+
+  <div id="loginModal" class="modal"><div class="m-box"><h2>👑 NiMo Admin Login</h2><p style="font-size:12px;color:#888">Username: <b>admin</b> | Password: <b>1234</b></p><input id="uName" placeholder="Username"><input id="uPass" type="password" placeholder="Password"><button onclick="doLogin()" style="width:100%;padding:12px;background:#FFC91F;border:none;border-radius:12px;font-weight:900">LOGIN</button><p onclick="closeLogin()" style="margin-top:12px;color:#888;cursor:pointer">Cancel</p><p id="loginError" style="color:red;display:none">Mali password boss!</p></div></div>
+
+  <div id="coinModal" class="modal"><div class="m-box"><h3 id="coinModalTitle">🪙 Add Coins</h3><p style="font-size:13px;color:#888">Current: <b id="coinModalCurrent">1,250</b></p><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0"><button onclick="quickAdd(100)" style="padding:10px;border:2px solid #FFC91F;border-radius:12px;background:#FFFDEA;font-weight:800">+100</button><button onclick="quickAdd(1000)" style="padding:10px;border:2px solid #FFC91F;border-radius:12px;background:#FFFDEA;font-weight:800">+1K</button><button onclick="quickAdd(10000)" style="padding:10px;border:2px solid #FFC91F;border-radius:12px;background:#FFFDEA;font-weight:800">+10K</button></div><input id="customCoin" type="number" placeholder="Custom amount"><div style="display:flex;gap:8px"><button onclick="confirmAddCoin()" style="flex:1;padding:12px;background:#34C759;color:#fff;border:none;border-radius:12px;font-weight:900">➕ ADD</button><button onclick="confirmMinusCoin()" style="flex:1;padding:12px;background:#FF3B30;color:#fff;border:none;border-radius:12px;font-weight:900">➖ MINUS</button></div><button onclick="closeCoinModal()" style="width:100%;padding:10px;background:#eee;border:none;border-radius:12px;margin-top:8px">Cancel</button></div></div>
+
+  <div id="topupModal" class="modal"><div class="m-box"><h2>💰 Top-Up Coins - NiMo</h2><p style="font-size:13px;color:#888">Pili ka ng package boss!</p><div class="topup-grid" id="topupGrid">
+    <div class="topup-card" onclick="selectTopup(this,100,'₱49')"><b>🪙 100 Coins</b><span>₱49 • Basic</span></div>
+    <div class="topup-card" onclick="selectTopup(this,500,'₱199')"><b>🪙 500 Coins</b><span>₱199 • Popular</span></div>
+    <div class="topup-card" onclick="selectTopup(this,1200,'₱399')"><b>🪙 1,200 Coins</b><span>₱399 • +20% Bonus</span></div>
+    <div class="topup-card" onclick="selectTopup(this,3000,'₱899')"><b>🪙 3,000 Coins</b><span>₱899 • +50% Bonus</span></div>
+    <div class="topup-card" onclick="selectTopup(this,10000,'₱1,999')"><b>🪙 10,000 Coins</b><span>₱1,999 • VIP Free</span></div>
+    <div class="topup-card" onclick="selectTopup(this,50000,'₱4,999')"><b>💎 50,000 Coins</b><span>₱4,999 • WHALE</span></div>
+  </div>
+  <select id="payMethod"><option>GCash</option><option>Maya</option><option>7-Eleven</option><option>Card</option><option>Load</option></select>
+  <p style="font-size:13px">Selected: <b id="selectedTopup">Wala pa, pili ka!</b></p>
+  <button onclick="confirmTopup()" style="width:100%;padding:12px;background:#FFC91F;border:none;border-radius:12px;font-weight:900;margin-top:8px">💳 BUY NOW - CASH IN ✅</button>
+  <button onclick="closeTopup()" style="width:100%;padding:10px;background:#eee;border:none;border-radius:12px;margin-top:8px">Cancel</button>
+  <div style="background:#FFF3CD;padding:10px;border-radius:12px;margin-top:10px;text-align:left;font-size:12px"><b>👑 VIP Package - NiMo:</b><br>₱299 / month - Golden badge + 2x coins + VIP seat + No ads<br><button onclick="buyVip()" style="width:100%;padding:10px;background:#111;color:#FFD700;border:none;border-radius:10px;font-weight:900;margin-top:6px">BUY VIP 👑 ₱299</button></div>
+  </div></div>
+
+  <div id="giftModal" class="modal"><div class="m-box"><h2>🎁 NiMo Gift Shop</h2><p>Balance: 🪙 <b id="giftBalance">1,250</b></p><div class="gift-grid" id="giftGrid"></div><button onclick="sendSelectedGift()" style="width:100%;padding:12px;background:#FF8A00;color:#fff;border:none;border-radius:12px;font-weight:900">SEND GIFT 🎁</button><button onclick="closeGift()" style="width:100%;padding:10px;background:#eee;border:none;border-radius:12px;margin-top:8px">Close</button></div></div>
+
+  <div id="leaderModal" class="modal"><div class="m-box"><h2>🏆 NiMo Leaderboard</h2><p style="font-size:13px;color:#888">Top Richest Users</p><div id="leaderList" style="text-align:left;margin-top:10px"></div><button onclick="closeLeader()" style="width:100%;padding:10px;background:#eee;border:none;border-radius:12px;margin-top:10px">Close</button></div></div>
+</div>
+
+<script>
+let users=[
+  {id:1,name:'ABA',room:'PARTY ROOM',status:'Online',coins:1250,img:'https://i.pravatar.cc/100?img=12',vip:false},
+  {id:2,name:'izana',room:'PARTY ROOM',status:'Online',coins:890,img:'https://i.pravatar.cc/100?img=32',vip:true},
+  {id:3,name:'Jessa',room:'Chill Vibes',status:'Online',coins:2300,img:'https://i.pravatar.cc/100?img=47',vip:false},
+  {id:4,name:'Kuya Jun',room:'Bisaya Party',status:'Offline',coins:450,img:'https://i.pravatar.cc/100?img=5',vip:false},
+  {id:5,name:'Mika',room:'Karaoke Night',status:'Online',coins:5400,img:'https://i.pravatar.cc/100?img=15',vip:true},
+];
+let rooms=[
+  {id:'1934749',name:'PARTY ROOM 😊',host:'ABA',users:45},
+  {id:'1934750',name:'Chill Vibes 🎶',host:'Jessa',users:32},
+  {id:'1934751',name:'Bisaya Party 🇵🇭',host:'Kuya Jun',users:28},
+  {id:'1934752',name:'Karaoke Night 🎤',host:'Mika',users:67},
+  {id:'1934753',name:'Tagalog Talk 💬',host:'Boss Arty',users:19},
+];
+let gifts=[
+  {name:'🧁 Cupcake',price:10},{name:'🌹 Rose',price:50},{name:'💎 Diamond',price:200},{name:'👑 Crown',price:500},{name:'🦁 Lion',price:1000},{name:'🚀 Rocket',price:2000},{name:'🏰 Castle',price:5000},{name:'🐉 Dragon',price:10000},
+];
+let currentTab='users', selectedUserId=1, selectedTopupCoins=0, selectedTopupPrice='', selectedGiftIdx=0, totalCoinsGiven=12450, revenue=8999;
+function enterApp(){document.getElementById('splash').classList.add('hide');loadRooms();renderPartySeats()}
+function loadRooms(){document.getElementById('roomList').innerHTML=rooms.map(r=>`<div class="room-card" onclick="openParty()"><img src="https://i.pravatar.cc/100?img=12"><div><h4>${r.name}</h4><p>ID:${r.id} • Host: ${r.host} • ${r.users} users</p></div><span class="live">● LIVE</span></div>`).join('')}
+function renderPartySeats(){document.getElementById('partySeats').innerHTML=users.map(u=>`<div class="p-seat ${u.vip?'vip':''}"><img src="${u.img}"></div>`).join('')+`<div class="p-seat">🛋️</div><div class="p-seat">🛋️</div><div class="p-seat">🛋️</div><div class="p-seat">🛋️</div><div class="p-seat">🎵</div>`}
+function openParty(){document.getElementById('main').style.display='none';document.getElementById('admin').classList.remove('active');document.getElementById('party').classList.add('active')}
+function closeParty(){document.getElementById('party').classList.remove('active');document.getElementById('main').style.display='flex'}
+function backToHome(){document.getElementById('admin').classList.remove('active');document.getElementById('main').style.display='flex'}
+function sendMsg(){const inp=document.getElementById('chatInput');if(!inp.value.trim())return;const d=document.createElement('div');d.className='msg';d.innerHTML='<b>You:</b> '+inp.value;document.getElementById('chatBox').appendChild(d);inp.value=''}
+function sendGift(){openGiftShop()}
+function openLogin(){document.getElementById('loginModal').classList.add('show')}
+function closeLogin(){document.getElementById('loginModal').classList.remove('show')}
+function doLogin(){if(document.getElementById('uName').value==='admin' && document.getElementById('uPass').value==='1234'){closeLogin();document.getElementById('main').style.display='none';document.getElementById('admin').classList.add('active');renderAdmin()}else{document.getElementById('loginError').style.display='block'}}
+function logoutAdmin(){document.getElementById('admin').classList.remove('active');document.getElementById('main').style.display='flex'}
+function switchTab(t){currentTab=t;document.querySelectorAll('.a-tabs button').forEach(b=>b.classList.remove('on'));document.getElementById('tab'+t.charAt(0).toUpperCase()+t.slice(1)).classList.add('on');renderAdmin()}
+function renderAdmin(){
+  const box=document.getElementById('adminContent');
+  if(currentTab==='users'){
+    box.innerHTML=users.map(u=>`<div class="a-card"><div class="a-card-top"><img src="${u.img}"><div class="info"><b>${u.name} ${u.vip?'<span class="vip-badge">👑 VIP</span>':''}</b><p>🪙 ${u.coins.toLocaleString()} • ${u.room} • ${u.status}</p></div><button class="btn btn-kick" onclick="kickUser(${u.id})">Kick</button><button class="btn btn-ban" onclick="banUser(${u.id})">Ban</button></div><div class="coin-row"><button class="btn btn-coin" onclick="openCoinModal(${u.id})">🪙 +/- Coins</button><button class="btn btn-coin2" onclick="addCoinsFast(${u.id},1000)">+1K</button><button class="btn btn-minus" onclick="minusCoinsFast(${u.id},500)">-500</button><button class="btn ${u.vip?'btn-vip-off':'btn-vip'}" onclick="toggleVip(${u.id})">${u.vip?'Remove VIP':'👑 Make VIP'}</button><button class="btn btn-custom" onclick="resetCoins(${u.id})">Reset 0</button></div></div>`).join('');
+  }else if(currentTab==='rooms'){
+    box.innerHTML=rooms.map((r,i)=>`<div class="a-card"><div class="a-card-top"><div class="info"><b>${r.name}</b><p>ID:${r.id} • Host: ${r.host} • ${r.users} users</p></div><button class="btn btn-edit" onclick="editRoom(${i})">Edit</button><button class="btn btn-del" onclick="deleteRoom(${i})">🗑️</button></div></div>`).join('');
+  }else if(currentTab==='vip'){
+    box.innerHTML=`<div class="a-form"><h3>👑 VIP Users</h3><p style="font-size:13px;color:#888">VIP Benefits: Golden badge + 2x coins + VIP seat + No ads</p></div>`+users.map(u=>`<div class="a-card"><div class="a-card-top"><img src="${u.img}"><div class="info"><b>${u.name} ${u.vip?'<span class="vip-badge">👑 VIP</span>':'<span style="font-size:11px;color:#aaa">FREE USER</span>'}</b><p>🪙 ${u.coins.toLocaleString()}</p></div><button class="btn ${u.vip?'btn-vip-off':'btn-vip'}" onclick="toggleVip(${u.id})">${u.vip?'Remove VIP':'👑 Give VIP'}</button></div></div>`).join('');
+  }else if(currentTab==='topup'){
+    box.innerHTML=`<div class="a-form"><h3>💰 Top-Up History - NiMo</h3><p>Revenue: <b>₱${revenue.toLocaleString()}</b></p><p style="font-size:13px;color:#888;margin-top:6px">• Mika - ₱1,999 - 10,000 coins - GCash<br>• izana - ₱899 - 3,000 coins - Maya<br>• Jessa - ₱399 - 1,200 coins - GCash<br>• ABA - ₱4,999 - 50,000 coins - Card</p></div><div class="a-form"><h3>🎁 Give Free Top-Up</h3><select id="freeTopupUser">${users.map(u=>`<option value="${u.id}">${u.name}</option>`).join('')}</select><input id="freeTopupAmount" type="number" placeholder="Coins amount - ex: 5000"><button class="btn btn-add" onclick="giveFreeTopup()">Give Free Top-Up ✅</button></div>`;
+  }else{
+    box.innerHTML=`<div class="a-form"><h3>➕ Create New Room</h3><input id="newRoomName" placeholder="Room Name"><input id="newRoomHost" placeholder="Host Name"><button class="btn btn-add" onclick="createRoom()">Create Room ✅</button></div><div class="a-form"><h3>🪙 Give Coins to ALL</h3><input id="allCoinAmount" type="number" placeholder="Amount"><button class="btn btn-add" onclick="giveAllCoins()">Give to All ✅</button></div><div class="a-form"><h3>📢 Announcement</h3><input id="announceText" placeholder="Type announcement..."><button class="btn btn-add" onclick="sendAnnounce()">Send to All 📣</button></div>`;
+  }
+  document.getElementById('statCoins').textContent='₱'+totalCoinsGiven.toLocaleString();
+  document.getElementById('statRevenue').textContent='₱'+revenue.toLocaleString();
+}
+function openCoinModal(id){selectedUserId=id;const u=users.find(x=>x.id===id);document.getElementById('coinModalTitle').textContent='🪙 '+u.name+' - Add / Minus';document.getElementById('coinModalCurrent').textContent=u.coins.toLocaleString()+' coins';document.getElementById('customCoin').value='';document.getElementById('coinModal').classList.add('show')}
+function closeCoinModal(){document.getElementById('coinModal').classList.remove('show')}
+function quickAdd(a){document.getElementById('customCoin').value=a}
+function confirmAddCoin(){let amt=parseInt(document.getElementById('customCoin').value);if(!amt) return alert('Lagyan mo ng amount!');addCoinsFast(selectedUserId,amt);closeCoinModal()}
+function confirmMinusCoin(){let amt=parseInt(document.getElementById('customCoin').value);if(!amt) return alert('Lagyan mo ng amount!');minusCoinsFast(selectedUserId,amt);closeCoinModal()}
+function addCoinsFast(id,amt){const u=users.find(x=>x.id===id);u.coins+=amt;totalCoinsGiven+=amt;updateMyCoins();renderAdmin();renderPartySeats();alert('✅ +'+amt.toLocaleString()+' coins kay '+u.name+'! New: '+u.coins.toLocaleString())}
+function minusCoinsFast(id,amt){const u=users.find(x=>x.id===id);u.coins=Math.max(0,u.coins-amt);updateMyCoins();renderAdmin();renderPartySeats();alert('➖ -'+amt.toLocaleString()+' coins kay '+u.name+'! New: '+u.coins.toLocaleString())}
+function resetCoins(id){const u=users.find(x=>x.id===id);if(confirm('Reset '+u.name+' to 0?')){u.coins=0;updateMyCoins();renderAdmin()}}
+function giveAllCoins(){let amt=parseInt(document.getElementById('allCoinAmount').value);if(!amt) return alert('Lagyan mo amount!');users.forEach(u=>u.coins+=amt);totalCoinsGiven+=amt*users.length;updateMyCoins();renderAdmin();alert('✅ +'+amt.toLocaleString()+' sa LAHAT!')}
+function toggleVip(id){const u=users.find(x=>x.id===id);u.vip=!u.vip;if(u.vip){u.coins+=500;alert('👑 '+u.name+' is now VIP! +500 bonus coins!')}else{alert('VIP removed kay '+u.name)};updateMyCoins();renderAdmin();renderPartySeats();updateVipUI()}
+function updateMyCoins(){const me=users.find(x=>x.name==='ABA');document.getElementById('myCoins').textContent=me.coins.toLocaleString();document.getElementById('partyCoins').textContent=me.coins.toLocaleString();document.getElementById('giftBalance').textContent=me.coins.toLocaleString()}
+function updateVipUI(){const me=users.find(x=>x.name==='ABA');document.getElementById('mainAvatar').classList.toggle('vip',me.vip);document.getElementById('vipBanner').style.display=me.vip?'none':'flex';document.getElementById('partyVipBadge').innerHTML=me.vip?'👑 VIP':'';document.getElementById('partyVipLabel').textContent=me.vip?'VIP MEMBER':''}
+function openTopup(){document.getElementById('topupModal').classList.add('show')}
+function closeTopup(){document.getElementById('topupModal').classList.remove('show')}
+function selectTopup(el,coins,price){document.querySelectorAll('.topup-card').forEach(c=>c.classList.remove('sel'));el.classList.add('sel');selectedTopupCoins=coins;selectedTopupPrice=price;document.getElementById('selectedTopup').textContent=coins.toLocaleString()+' coins - '+price}
+function confirmTopup(){if(!selectedTopupCoins) return alert('Pili ka muna ng package boss!');let method=document.getElementById('payMethod').value;let me=users.find(x=>x.name==='ABA');me.coins+=selectedTopupCoins;revenue+=parseInt(selectedTopupPrice.replace(/[₱,]/g,''));if(selectedTopupCoins>=10000){me.vip=true;updateVipUI()}updateMyCoins();closeTopup();alert('✅ TOP-UP SUCCESS!\n+'+selectedTopupCoins.toLocaleString()+' coins via '+method+'\nNew Balance: '+me.coins.toLocaleString()+(selectedTopupCoins>=10000?'\n👑 FREE VIP UNLOCKED!':''));renderAdmin()}
+function buyVip(){let me=users.find(x=>x.name==='ABA');me.vip=true;me.coins+=1000;revenue+=299;updateMyCoins();updateVipUI();closeTopup();renderAdmin();alert('👑 VIP ACTIVATED!\n+1,000 bonus coins!\nGolden badge unlocked!')}
+function giveFreeTopup(){let id=parseInt(document.getElementById('freeTopupUser').value);let amt=parseInt(document.getElementById('freeTopupAmount').value);if(!amt) return alert('Lagyan mo amount!');addCoinsFast(id,amt)}
+function openGiftShop(){document.getElementById('giftGrid').innerHTML=gifts.map((g,i)=>`<div class="gift-item ${i===selectedGiftIdx?'sel':''}" onclick="selectGift(${i})"><div style="font-size:28px">${g.name.split(' ')[0]}</div><div style="font-size:11px">${g.name.split(' ').slice(1).join(' ')}</div><div style="font-size:11px;color:#FF8A00;font-weight:800">🪙 ${g.price}</div></div>`).join('');document.getElementById('giftModal').classList.add('show')}
+function selectGift(i){selectedGiftIdx=i;openGiftShop()}
+function sendSelectedGift(){let g=gifts[selectedGiftIdx];let me=users.find(x=>x.name==='ABA');if(me.coins<g.price) return alert('Kulang coins mo boss! Mag Top-Up ka muna!');me.coins-=g.price;updateMyCoins();closeGift();const d=document.createElement('div');d.className='msg';d.innerHTML='🎁 You sent '+g.name+' to ABA! Charm +'+(g.price/10);document.getElementById('chatBox').appendChild(d);alert('🎁 Sent '+g.name+'! -'+g.price+' coins')}
+function closeGift(){document.getElementById('giftModal').classList.remove('show')}
+function showLeaderboard(){let sorted=[...users].sort((a,b)=>b.coins-a.coins);document.getElementById('leaderList').innerHTML=sorted.map((u,i)=>`<div style="display:flex;gap:10px;align-items:center;padding:10px;background:#F7F7F7;border-radius:12px;margin-bottom:8px"><span style="font-size:20px">${i===0?'🥇':i===1?'🥈':i===2?'🥉':(i+1)+'.'}</span><img src="${u.img}" style="width:36px;height:36px;border-radius:50%"><b style="flex:1">${u.name} ${u.vip?'👑':''}</b><b>🪙 ${u.coins.toLocaleString()}</b></div>`).join('');document.getElementById('leaderModal').classList.add('show')}
+function closeLeader(){document.getElementById('leaderModal').classList.remove('show')}
+function kickUser(id){users=users.filter(u=>u.id!==id);alert('User kicked!');renderAdmin();renderPartySeats()}
+function banUser(id){users=users.filter(u=>u.id!==id);alert('User BANNED!');renderAdmin();renderPartySeats()}
+function deleteRoom(i){if(confirm('Delete this room?')){rooms.splice(i,1);loadRooms();renderAdmin()}}
+function editRoom(i){let n=prompt('New room name:',rooms[i].name);if(n){rooms[i].name=n;loadRooms();renderAdmin()}}
+function createRoom(){let n=document.getElementById('newRoomName').value;let h=document.getElementById('newRoomHost').value||'Admin';if(!n)return alert('Lagyan mo pangalan!');rooms.push({id:'19347'+(55+rooms.length),name:n,host:h,users:0});loadRooms();switchTab('rooms');alert('Room Created! ✅')}
+function sendAnnounce(){let t=document.getElementById('announceText').value;if(!t)return alert('Type ka muna!');alert('📣 Announcement sent: '+t)}
+loadRooms();renderPartySeats();updateVipUI();
+</script>
+</body>
+</html>
