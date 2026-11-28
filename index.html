@@ -9,12 +9,15 @@
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#000}.app{max-width:420px;height:100vh;margin:auto;background:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column}
 .top{padding:12px;display:flex;gap:8px;align-items:center}
-.top input{flex:1;background:#eee;border:none;padding:10px;border-radius:20px}
-.pill{background:#FFF3CD;padding:6px 10px;border-radius:20px;font-weight:800;border:1px solid #FFC91F;font-size:13px}
-/* LOGO STYLES */
-.logo-img{width:48px;height:48px;border-radius:14px;object-fit:cover;border:2px solid #FFC91F}
-.logo-splash{width:180px;height:180px;border-radius:30px;object-fit:cover;box-shadow:0 10px 30px rgba(0,0,0,.2);border:4px solid #fff}
-.logo-big{width:120px;height:120px;border-radius:24px;object-fit:cover}
+.pill{background:#FFF3CD;padding:6px 10px;border-radius:20px;font-weight:800;border:1px solid #FFC91F;font-size:13px;cursor:pointer}
+/* LOGO NA NASA LOOB NA NG HTML - HINDI NA KAILANGAN NG FILE */
+.nimo-logo{width:170px;height:170px;background:#FFC91F;border-radius:30px;border:4px solid #fff;box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.nimo-logo .hair{position:absolute;top:0;left:0;right:0;height:38px;background:#FF7A00;border-radius:26px 26px 0 0}
+.nimo-logo .face{font-size:72px;line-height:1;margin-top:10px;z-index:1}
+.nimo-logo .nimo-text{font-size:32px;font-weight:900;z-index:1;margin-top:-5px}.nimo-logo .nimo-text span{color:#FF7A00}
+.nimo-logo-small{width:48px;height:48px;background:#FFC91F;border-radius:14px;border:2px solid #FFC91F;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
+.nimo-logo-mini{width:36px;height:36px;background:#FFC91F;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.nimo-logo-box{width:100px;height:100px;background:#FFC91F;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:auto}
 .banner{margin:10px 14px;background:linear-gradient(90deg,#FF0000,#FF8A00);border-radius:14px;padding:14px;color:#fff;display:flex;justify-content:space-between;align-items:center}
 .banner button{background:#fff;border:none;padding:8px 14px;border-radius:20px;font-weight:800}
 .download-banner{margin:0 14px 10px;background:#111;border-radius:14px;padding:10px;color:#fff;display:flex;gap:10px;align-items:center;border:2px solid #FFC91F}
@@ -43,114 +46,155 @@ body{background:#000}.app{max-width:420px;height:100vh;margin:auto;background:#f
 .controls{padding:10px;display:flex;justify-content:space-around;align-items:center;background:#0008}
 .ctrl{width:50px;height:50px;border-radius:50%;border:none;font-size:20px;cursor:pointer}
 .ctrl.mic-on{background:#FF3B30;color:#fff}.ctrl.mic-off{background:#555;color:#fff}
+#admin{display:none;flex-direction:column;height:100%;background:#F2F2F7;overflow-y:auto}
+#admin.active{display:flex}
+.a-head{background:#111;color:#fff;padding:14px;display:flex;justify-content:space-between;align-items:center}
+.a-head button{background:#FF3B30;color:#fff;border:none;padding:8px 12px;border-radius:20px;font-weight:bold}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}
+.stat{background:#fff;border-radius:14px;padding:12px;text-align:center}
+.stat b{font-size:20px;display:block}.stat span{font-size:11px;color:#888}
+.a-tabs{display:flex;gap:6px;padding:0 12px;overflow-x:auto}
+.a-tabs button{flex:1;min-width:75px;padding:10px;border:none;border-radius:20px;background:#ddd;font-weight:700;font-size:11px;white-space:nowrap}
+.a-tabs button.on{background:#111;color:#fff}
+.a-box{padding:12px}
+.a-card{background:#fff;border-radius:14px;padding:12px;margin-bottom:10px}
+.a-card-top{display:flex;gap:10px;align-items:center}
+.a-card img{width:44px;height:44px;border-radius:50%}
+.a-card .info{flex:1}.a-card .info b{font-size:14px}.a-card .info p{font-size:12px;color:#888}
+.btn{border:none;padding:7px 10px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer}
+.btn-coin{background:#FFC91F}.btn-minus{background:#FF3B30;color:#fff}.btn-vip{background:linear-gradient(90deg,#FFD700,#FFAA00)}.btn-vip-off{background:#eee}.btn-ban{background:#FF3B30;color:#fff}.btn-kick{background:#FF9500;color:#fff}.btn-add{background:#34C759;color:#fff;padding:10px 16px;width:100%}.btn-verify{background:#00A651;color:#fff}.btn-reject{background:#FF3B30;color:#fff}
+.vip-badge{background:linear-gradient(90deg,#FFD700,#FFAA00);padding:2px 8px;border-radius:20px;font-size:11px;font-weight:900}
+.pending-badge{background:#FF3B30;color:#fff;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:900}
 .modal{display:none;position:absolute;inset:0;background:#0008;z-index:20;align-items:center;justify-content:center}
-.modal.show{display:flex}.box{background:#fff;width:90%;border-radius:20px;padding:18px;text-align:center;max-height:92vh;overflow-y:auto}
+.modal.show{display:flex}.box{background:#fff;width:92%;border-radius:20px;padding:18px;text-align:center;max-height:92vh;overflow-y:auto}
 .box input{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:12px}
 .box button{width:100%;padding:12px;border:none;border-radius:12px;font-weight:900;margin-top:6px}
 .song-item{display:flex;gap:10px;align-items:center;padding:10px;background:#F7F7F7;border-radius:12px;margin-bottom:8px;cursor:pointer;text-align:left}
 .song-item img{width:56px;height:44px;border-radius:8px;object-fit:cover}
-#splash{position:absolute;inset:0;background:linear-gradient(180deg,#FFE95A,#FFF3A0 40%,#FFFDEA 70%,#fff);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:100;transition:opacity .5s}
+#splash{position:absolute;inset:0;background:linear-gradient(180deg,#FFE95A,#FFF3A0 40%,#FFFDEA 70%,#fff);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:100;transition:opacity .4s;text-align:center;padding:20px}
 #splash.hide{opacity:0;pointer-events:none}
+#authModal{z-index:90}
+.qr-box{background:#E8F5E9;border:2px solid #00A651;border-radius:16px;padding:14px;margin:10px 0}
+.qr-box img{width:100%;max-width:280px;border-radius:12px;border:3px solid #fff;background:#fff}
+.topup-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.topup-card{border:2px solid #FFC91F;border-radius:12px;padding:10px;cursor:pointer;background:#FFFDEA}
+.topup-card.sel{border-color:#00A651;background:#E8F5E9}
 </style>
 </head>
 <body>
 <div class="app">
-  <!-- SPLASH WITH LOGO -->
-  <div id="splash" onclick="enterApp()">
-    <img src="nimo-logo.png" onerror="this.src='https://i.pravatar.cc/180?img=12'" class="logo-splash" alt="NiMo Logo">
-    <div style="text-align:center"><h1 style="font-size:42px">Ni<span style="color:#FF7A00">Mo</span></h1><p style="font-size:13px;color:#666">YouTube Music + Karaoke Party</p></div>
-    <div style="font-size:12px;background:#0002;padding:8px 16px;border-radius:20px">👆 Tap para pumasok sa NiMo</div>
-  </div>
+<!-- SPLASH - LOGO NASA LOOB NA NG HTML, HINDI NA KAILANGAN NG FILE -->
+<div id="splash" onclick="enterApp()">
+  <div class="nimo-logo"><div class="hair"></div><div class="face">😊</div><div class="nimo-text">Ni<span>Mo</span></div></div>
+  <div><h1 style="font-size:42px">Ni<span style="color:#FF7A00">Mo</span></h1><p style="font-size:13px;color:#666">YouTube Music + Karaoke Party</p></div>
+  <div style="font-size:12px;background:#0002;padding:10px 18px;border-radius:20px;font-weight:700">👆 Tap para pumasok sa NiMo</div>
+  <p style="font-size:11px;color:#999">Boss Albert • ALBERT RICAFORT • @b226</p>
+</div>
 
-  <div id="home" style="display:flex;flex-direction:column;height:100%">
-    <!-- TOPBAR WITH LOGO -->
-    <div class="top">
-      <img src="nimo-logo.png" onerror="this.src='https://i.pravatar.cc/100?img=12'" class="logo-img" alt="NiMo" onclick="enterApp()">
-      <div><b id="myName">NiMo User</b><p style="font-size:11px;color:#888">YouTube Music + Karaoke</p></div>
-      <div class="pill">🪙 <span id="myCoins">1,250</span></div>
-      <button onclick="openDownload()" style="background:#111;color:#fff;border:none;padding:8px 10px;border-radius:20px;font-size:12px">📥 App</button>
-    </div>
-    <div class="banner"><div><h3>📺 NiMo YouTube Music!</h3><p>Kahit anong kanta sa YouTube!</p></div><button onclick="joinRoom('PARTY ROOM 😊')">JOIN</button></div>
-    <div class="download-banner">
-      <img src="nimo-logo.png" onerror="this.src='https://i.pravatar.cc/100?img=12'" style="width:40px;height:40px;border-radius:10px;object-fit:cover">
-      <div style="flex:1"><b>Download NiMo App!</b><p style="font-size:11px;color:#ccc">Nasa Home Screen mo na, may logo pa!</p></div>
-      <button onclick="installApp()">📥 INSTALL</button>
-    </div>
-    <div class="rooms" id="roomList"></div>
-    <div class="bottom"><div>🏠<br>Home</div><div onclick="joinRoom('PARTY ROOM 😊')">📺<br>YouTube</div><div onclick="openDownload()">📥<br>Download</div><div>👤<br>Me</div></div>
-  </div>
+<div id="home" style="display:flex;flex-direction:column;height:100%">
+<div class="top"><div class="nimo-logo-small">😊</div><div><b id="myName">NiMo User</b><p style="font-size:11px;color:#888">Tap 👑 para Admin Panel</p></div><div class="pill" onclick="openTopup()">🪙 <span id="myCoins">1,250</span> +</div><button onclick="openDownload()" style="background:#111;color:#fff;border:none;padding:8px 10px;border-radius:20px;font-size:12px">📥 App</button></div>
+<div class="banner"><div><h3>📺 NiMo YouTube Music!</h3><p>Top-Up via Maya QR na!</p></div><button onclick="joinRoom('PARTY ROOM 😊')">JOIN</button></div>
+<div class="download-banner"><div class="nimo-logo-mini">😊</div><div style="flex:1"><b>Boss Albert - Admin</b><p style="font-size:11px;color:#ccc">May <span id="pendingCountHome">0</span> pending payment!</p></div><button onclick="openAdminLogin()" style="background:#FFC91F">👑 ADMIN</button></div>
+<div class="rooms" id="roomList"></div>
+<div class="bottom"><div>🏠<br>Home</div><div onclick="joinRoom('PARTY ROOM 😊')">📺<br>YouTube</div><div onclick="openTopup()">💰<br>Top-Up</div><div onclick="openAdminLogin()">👑<br>Admin</div></div>
+</div>
 
-  <div id="party">
-    <div class="p-top">
-      <img src="nimo-logo.png" onerror="this.src='https://i.pravatar.cc/100?img=12'" style="width:36px;height:36px;border-radius:10px;object-fit:cover">
-      <div class="p-title"><h1 id="roomName">PARTY ROOM 😊</h1><p style="font-size:11px;color:#ccc">NiMo YouTube • <span id="nowSinging">No one singing</span></p></div>
-      <div style="font-size:20px" onclick="leaveRoom()">✕</div>
-    </div>
-    <div class="seats" id="seats"></div>
-    <div class="yt-wrap"><div id="ytPlayer"></div></div>
-    <div class="music-bar"><img id="songImg" src="https://i.ytimg.com/vi/3Yc6z6r8C5w/hqdefault.jpg"><div class="music-info"><b id="songTitle">Pili ka ng kanta!</b><p id="songArtist">Tap 📺 LIST</p></div><button onclick="openMusic()" style="background:#FF0000;color:#fff;border:none;padding:8px 10px;border-radius:20px;font-weight:800;font-size:12px">📺 LIST</button><button class="play-btn" id="playBtn" onclick="togglePlay()">▶️</button></div>
-    <div style="display:flex;gap:6px;align-items:center;padding:4px 12px;font-size:12px"><span>🔈</span><input type="range" id="volSlider" min="0" max="100" value="70" oninput="changeVolume(this.value)" style="flex:1"><span>🔊</span><button onclick="toggleKaraoke()" style="background:#FF00AA;color:#fff;border:none;padding:6px 10px;border-radius:20px;font-size:11px;font-weight:800" id="karaokeBtn">🎤 KARAOKE OFF</button></div>
-    <div id="karaokeBox" style="display:none;margin:0 10px;background:#000;border:2px solid #FF00AA;border-radius:14px;padding:12px;text-align:center"><div style="font-size:18px;font-weight:800;color:#FFC91F" id="karaokeLine1">🎤 Ready ka na ba?</div><div style="color:#888;font-size:14px" id="karaokeLine2">Sabayan mo!</div><p style="font-size:11px;color:#aaa">Score: <b id="karaokeScore" style="color:#FFC91F">0</b></p></div>
-    <div class="chat" id="chatBox"><div class="msg">Welcome to NiMo YouTube Room! 📺</div></div>
-    <div style="padding:0 10px 8px;display:flex;gap:8px"><input id="chatInput" style="flex:1;padding:10px;border-radius:20px;border:none;background:#ffffff22;color:#fff;outline:none" placeholder="Search YouTube kanta..." onkeypress="if(event.key==='Enter')searchYouTubeFromChat()"><button onclick="searchYouTubeFromChat()" style="background:#FF0000;color:#fff;border:none;padding:10px 14px;border-radius:20px;font-weight:800">🔍</button></div>
-    <div class="controls"><button class="ctrl" style="background:#fff" onclick="prevSong()">⏮️</button><button class="ctrl mic-off" id="micBtn" onclick="toggleMic()">🎤</button><button class="ctrl" style="background:#FF0000;color:#fff" onclick="openMusic()">📺</button><button class="ctrl" style="background:#FF00AA;color:#fff" onclick="toggleKaraoke()">🎤</button><button class="ctrl" style="background:#FF3B30;color:#fff" onclick="leaveRoom()">📞</button></div>
-  </div>
+<div id="party">
+<div class="p-top"><div class="nimo-logo-mini">😊</div><div class="p-title"><h1 id="roomName">PARTY ROOM 😊</h1><p style="font-size:11px;color:#ccc">NiMo YouTube • <span id="nowSinging">No one singing</span></p></div><div style="font-size:20px" onclick="leaveRoom()">✕</div></div>
+<div class="seats" id="seats"></div>
+<div class="yt-wrap"><div id="ytPlayer"></div></div>
+<div class="music-bar"><img id="songImg" src="https://i.ytimg.com/vi/3Yc6z6r8C5w/hqdefault.jpg"><div class="music-info"><b id="songTitle">Pili ka ng kanta!</b><p id="songArtist">Tap 📺 LIST</p></div><button onclick="openMusic()" style="background:#FF0000;color:#fff;border:none;padding:8px 10px;border-radius:20px;font-weight:800;font-size:12px">📺 LIST</button><button class="play-btn" id="playBtn" onclick="togglePlay()">▶️</button></div>
+<div style="display:flex;gap:6px;align-items:center;padding:4px 12px;font-size:12px"><span>🔈</span><input type="range" id="volSlider" min="0" max="100" value="70" oninput="changeVolume(this.value)" style="flex:1"><span>🔊</span><button onclick="toggleKaraoke()" style="background:#FF00AA;color:#fff;border:none;padding:6px 10px;border-radius:20px;font-size:11px;font-weight:800" id="karaokeBtn">🎤 KARAOKE OFF</button></div>
+<div id="karaokeBox" style="display:none;margin:0 10px;background:#000;border:2px solid #FF00AA;border-radius:14px;padding:12px;text-align:center"><div style="font-size:18px;font-weight:800;color:#FFC91F" id="karaokeLine1">🎤 Ready ka na ba?</div><div style="color:#888;font-size:14px" id="karaokeLine2">Sabayan mo!</div><p style="font-size:11px;color:#aaa">Score: <b id="karaokeScore" style="color:#FFC91F">0</b></p></div>
+<div class="chat" id="chatBox"><div class="msg">Welcome to NiMo! Top-Up via Maya QR!</div></div>
+<div style="padding:0 10px 8px;display:flex;gap:8px"><input id="chatInput" style="flex:1;padding:10px;border-radius:20px;border:none;background:#ffffff22;color:#fff;outline:none" placeholder="Type a me..." onkeypress="if(event.key==='Enter')sendChat()"><button onclick="sendChat()" style="background:#FFC91F;border:none;padding:10px 14px;border-radius:20px;font-weight:800">Send</button></div>
+<div class="controls"><button class="ctrl" style="background:#fff" onclick="prevSong()">⏮️</button><button class="ctrl mic-off" id="micBtn" onclick="toggleMic()">🎤</button><button class="ctrl" style="background:#00A651;color:#fff" onclick="openTopup()">💰</button><button class="ctrl" style="background:#FF00AA;color:#fff" onclick="toggleKaraoke()">🎤</button><button class="ctrl" style="background:#FF3B30;color:#fff" onclick="leaveRoom()">📞</button></div>
+</div>
 
-  <div id="downloadModal" class="modal"><div class="box">
-    <img src="nimo-logo.png" onerror="this.src='https://i.pravatar.cc/180?img=12'" class="logo-big" alt="NiMo Logo">
-    <h2>Download NiMo App!</h2><p style="font-size:13px;color:#888">May logo na si NiMo!</p>
-    <button style="background:#FFC91F" onclick="installApp()">📥 INSTALL NiMo NOW</button>
-    <div style="background:#F0F0F0;padding:12px;border-radius:12px;text-align:left;margin:10px 0;font-size:12px"><b>Android:</b> ⋮ > Add to Home screen > Install<br><b>iPhone:</b> Share ⬆️ > Add to Home Screen > Add</div>
-    <button style="background:#eee" onclick="closeDownload()">Close</button></div></div>
+<div id="admin">
+<div class="a-head"><div><h2>👑 NiMo Admin Panel</h2><p>Boss Albert • ALBERT RICAFORT • @b226</p></div><button onclick="logoutAdmin()">Logout ✕</button></div>
+<div class="stats"><div class="stat"><b id="statUsers">5</b><span>Total Users</span></div><div class="stat"><b id="statPending">0</b><span>⏳ Pending Payment</span></div><div class="stat"><b id="statRevenue">₱0</b><span>💰 Total Revenue</span></div><div class="stat"><b id="statCoins">0</b><span>🪙 Coins Given</span></div></div>
+<div class="a-tabs"><button class="on" id="tabPayments" onclick="switchTab('payments')">💰 Payments <span id="tabPendingBadge"></span></button><button id="tabUsers" onclick="switchTab('users')">👥 Users</button><button id="tabRooms" onclick="switchTab('rooms')">🎤 Rooms</button><button id="tabVip" onclick="switchTab('vip')">👑 VIP</button><button id="tabCreate" onclick="switchTab('create')">➕ Create</button></div>
+<div class="a-box" id="adminContent"></div>
+<div style="padding:0 12px 12px"><div style="background:#fff;border-radius:14px;padding:12px"><h3>💚 Your Maya QR - ALBERT RICAFORT</h3><img src="https://raw.githubusercontent.com/ricafortalbert92-bot/NiMo-party-app/main/maya-qr.jpg" onerror="this.src='maya-qr.jpg'" style="width:100%;max-width:250px;border-radius:12px;margin:8px 0;background:#fff"><p style="font-size:12px;color:#888">@b226 • +63 *** *** 2711 • Yan yung ginagamit ng users pang Top-Up</p></div></div>
+<button onclick="backToHome()" style="margin:0 12px 20px;padding:12px;border:none;background:#111;color:#fff;border-radius:14px;font-weight:bold">⬅️ Back to NiMo App</button>
+</div>
 
-  <div id="musicModal" class="modal"><div class="box"><h2>📺 NiMo YouTube Music</h2><input id="searchSong" placeholder="Search YouTube..." oninput="renderSongs()"><button style="background:#FF0000;color:#fff" onclick="searchYouTube()">🔍 SEARCH SA YOUTUBE</button><div id="songList" style="text-align:left;margin-top:10px"></div><input id="ytLink" placeholder="Paste YouTube link"><button style="background:#111;color:#fff" onclick="addYouTubeLink()">➕ ADD YOUTUBE LINK</button><button style="background:#eee" onclick="closeMusic()">Close</button></div></div>
+<div id="loginModal" class="modal"><div class="box"><div class="nimo-logo-box"><div style="font-size:50px">😊</div><div style="font-weight:900">Ni<span style="color:#FF7A00">Mo</span></div></div><h2>👑 NiMo Admin Login</h2><p style="font-size:12px;color:#888">Username: <b>admin</b> | Password: <b>1234</b></p><input id="uName" placeholder="Username"><input id="uPass" type="password" placeholder="Password"><button style="background:#FFC91F" onclick="doLoginAdmin()">LOGIN AS BOSS 👑</button><p onclick="closeLogin()" style="margin-top:10px;color:#888;cursor:pointer">Cancel</p><p id="loginError" style="color:red;display:none">Mali password boss!</p></div></div>
 
-  <div id="authModal" class="modal show"><div class="box">
-    <img src="nimo-logo.png" onerror="this.src='https://i.pravatar.cc/180?img=12'" class="logo-big" alt="NiMo">
-    <h1 style="font-size:32px">Ni<span style="color:#FF7A00">Mo</span></h1><p>YouTube Music + Karaoke Party</p>
-    <input id="regName" placeholder="Your Name - ex: ABA"><button style="background:#FF0000;color:#fff" onclick="doLogin()">📺 JOIN NiMo</button><button style="background:#111;color:#fff" onclick="openDownload()">📥 DOWNLOAD NiMo APP</button></div></div>
+<!-- TOP-UP - QR CODE NASA LOOB NA NG HTML VIA DIRECT GITHUB LINK -->
+<div id="topupModal" class="modal"><div class="box"><div class="nimo-logo-box" style="width:60px;height:60px"><div style="font-size:30px">😊</div></div><h2>💰 NiMo Top-Up</h2><p style="font-size:13px;color:#888">Balance: 🪙 <b id="topupBalance">1,250</b> • <span id="topupName">Guest</span></p>
+<div class="topup-grid"><div class="topup-card" onclick="selectTopup(this,100,49)"><b>🪙 100</b><br><span>₱49</span></div><div class="topup-card" onclick="selectTopup(this,500,199)"><b>🪙 500</b><br><span>₱199</span></div><div class="topup-card" onclick="selectTopup(this,1200,399)"><b>🪙 1,200</b><br><span>₱399</span></div><div class="topup-card" onclick="selectTopup(this,3000,899)"><b>🪙 3,000</b><br><span>₱899</span></div><div class="topup-card" onclick="selectTopup(this,10000,1999)"><b>🪙 10,000</b><br><span>₱1,999 VIP FREE</span></div><div class="topup-card" onclick="selectTopup(this,50000,4999)"><b>💎 50,000</b><br><span>₱4,999 WHALE</span></div></div>
+<p style="font-size:13px">Selected: <b id="selectedTopup">Pili ka muna!</b></p>
+<div class="qr-box"><p style="font-size:12px;color:#00A651;font-weight:800">💚 SCAN TO PAY - MAYA</p><img src="https://raw.githubusercontent.com/ricafortalbert92-bot/NiMo-party-app/main/maya-qr.jpg" onerror="this.src='maya-qr.jpg'" alt="Maya QR ALBERT RICAFORT"><h3>ALBERT RICAFORT</h3><p style="color:#666">@b226 • +63 *** *** 2711</p><p style="font-size:11px;color:#888">I-scan mo sa Maya app mo, direkta kay Boss Albert!</p></div>
+<input id="mayaRef" placeholder="Reference Number"><input id="mayaSender" placeholder="Maya Name mo"><button style="background:#00A651;color:#fff" onclick="confirmPayment()">✅ I SENT PAYMENT</button><button style="background:#eee" onclick="closeTopup()">Close</button>
+<div style="background:#FFF3CD;padding:10px;border-radius:12px;margin-top:10px;font-size:12px"><b>👑 VIP ₱299</b><br><button style="background:#111;color:#FFD700" onclick="buyVip()">BUY VIP 👑 ₱299</button></div>
+</div></div>
+
+<div id="downloadModal" class="modal"><div class="box"><div class="nimo-logo-box"><div style="font-size:50px">😊</div></div><h2>Download NiMo App!</h2><button style="background:#FFC91F" onclick="installApp()">📥 INSTALL NiMo NOW</button><button style="background:#eee" onclick="closeDownload()">Close</button></div></div>
+<div id="musicModal" class="modal"><div class="box"><h2>📺 NiMo YouTube Music</h2><input id="searchSong" placeholder="Search YouTube..." oninput="renderSongs()"><button style="background:#FF0000;color:#fff" onclick="searchYouTube()">🔍 SEARCH SA YOUTUBE</button><div id="songList" style="text-align:left;margin-top:10px"></div><input id="ytLink" placeholder="Paste YouTube link"><button style="background:#111;color:#fff" onclick="addYouTubeLink()">➕ ADD YOUTUBE LINK</button><button style="background:#eee" onclick="closeMusic()">Close</button></div></div>
+<div id="authModal" class="modal"><div class="box"><div class="nimo-logo-box"><div style="font-size:50px">😊</div><div style="font-weight:900">Ni<span style="color:#FF7A00">Mo</span></div></div><h1 style="font-size:32px">Ni<span style="color:#FF7A00">Mo</span></h1><p>YouTube + Maya + Admin</p><input id="regName" placeholder="Your Name - ex: ABA"><button style="background:#FF0000;color:#fff" onclick="doLogin()">📺 JOIN NiMo</button><button style="background:#111;color:#fff" onclick="openAdminLogin()">👑 ADMIN LOGIN</button></div></div>
 </div>
 
 <script>
-let deferredPrompt=null;
-window.addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();deferredPrompt=e;});
-function installApp(){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(r=>{if(r.outcome==='accepted') alert('✅ NiMo Installed! Check Home Screen mo!');deferredPrompt=null;})}else{openDownload();}}
+let deferredPrompt=null;window.addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();deferredPrompt=e;});
+function installApp(){if(deferredPrompt) deferredPrompt.prompt();else openDownload();}
 function openDownload(){document.getElementById('downloadModal').classList.add('show')}
 function closeDownload(){document.getElementById('downloadModal').classList.remove('show')}
-function enterApp(){document.getElementById('splash').classList.add('hide')}
-let myName="Guest", isMicOn=false, isPlaying=false, karaokeOn=false, currentSongIdx=0, karaokeTimer=null, karaokeScore=0;
-let ytPlayer=null, ytReady=false;
-let rooms=[{id:'1934749',name:'PARTY ROOM 😊',host:'ABA'},{id:'1934750',name:'Chill Vibes 🎶',host:'Jessa'},{id:'1934751',name:'Karaoke Night 🎤',host:'Mika'}];
-let songs=[
-  {title:'Dilaw - Maki',artist:'Maki • OPM',vid:'3Yc6z6r8C5w',img:'https://i.ytimg.com/vi/3Yc6z6r8C5w/hqdefault.jpg',lyrics:['Ikaw ang dilaw na araw sa umaga','Ikaw ang dahilan ng aking saya','Kahit malayo ka, ramdam kita','Ikaw lang talaga']},
-  {title:'Raining in Manila - Lola Amour',artist:'Lola Amour',vid:'w8nT3v_1xZ4',img:'https://i.ytimg.com/vi/w8nT3v_1xZ4/hqdefault.jpg',lyrics:["It's been raining in Manila, hindi ka ba nilalamig?",'Nasan ka man ngayon, sana may kumakalinga','Umuulan pa rin, parang luha ko','Miss na miss na kita']},
-  {title:'Ere - Juan Karlos',artist:'Juan Karlos',vid:'i3h1h2k8JX8',img:'https://i.ytimg.com/vi/i3h1h2k8JX8/hqdefault.jpg',lyrics:['Ere, ere, bakit ba ako pa rin?','Hindi ka na babalik, alam ko na','Pero bakit ang puso ko, umaasa pa?','Ere, sana makalimutan ka na']},
-];
-let usersInRoom=[{name:'ABA',img:'https://i.pravatar.cc/100?img=12'},{name:'izana',img:'https://i.pravatar.cc/100?img=32'},{name:'Jessa',img:'https://i.pravatar.cc/100?img=47'}];
+function enterApp(){document.getElementById('splash').classList.add('hide');setTimeout(()=>{document.getElementById('authModal').classList.add('show')},300);}
+let myName="Guest",myCoins=1250,isMicOn=false,isPlaying=false,karaokeOn=false,currentSongIdx=0,karaokeTimer=null,karaokeScore=0;
+let ytPlayer=null,ytReady=false,selectedCoins=0,selectedPrice=0,currentTab='payments';
+let DB=JSON.parse(localStorage.getItem('nimo_db_v3')||'{"users":[{"id":1,"name":"ABA","coins":1250,"vip":false,"img":"https://i.pravatar.cc/100?img=12","status":"Online"},{"id":2,"name":"izana","coins":890,"vip":true,"img":"https://i.pravatar.cc/100?img=32","status":"Online"},{"id":3,"name":"Jessa","coins":2300,"vip":false,"img":"https://i.pravatar.cc/100?img=47","status":"Online"},{"id":4,"name":"Mika","coins":5400,"vip":true,"img":"https://i.pravatar.cc/100?img=15","status":"Online"}],"rooms":[{"id":"1934749","name":"PARTY ROOM 😊","host":"ABA","users":45},{"id":"1934750","name":"Chill Vibes 🎶","host":"Jessa","users":32},{"id":"1934751","name":"Karaoke Night 🎤","host":"Mika","users":67}],"payments":[{"id":101,"user":"Jessa","sender":"Jessa Dela Cruz","ref":"MAYA123456","coins":500,"price":199,"time":"Nov 28, 10:30 PM","status":"PENDING"},{"id":102,"user":"Mika","sender":"Mika Santos","ref":"MAYA789012","coins":1200,"price":399,"time":"Nov 28, 9:15 PM","status":"PENDING"}],"revenue":0,"coinsGiven":0}');
+function save(){localStorage.setItem('nimo_db_v3',JSON.stringify(DB));updateStats();}
+function updateStats(){let pending=DB.payments.filter(p=>p.status==='PENDING');document.getElementById('statUsers').textContent=DB.users.length;document.getElementById('statPending').textContent=pending.length;document.getElementById('statRevenue').textContent='₱'+DB.revenue.toLocaleString();document.getElementById('statCoins').textContent=DB.coinsGiven.toLocaleString();document.getElementById('pendingCountHome').textContent=pending.length;document.getElementById('tabPendingBadge').innerHTML=pending.length>0?`<span class="pending-badge">${pending.length} PENDING!</span>`:'';document.getElementById('myCoins').textContent=myCoins.toLocaleString();document.getElementById('topupBalance').textContent=myCoins.toLocaleString();}
+let songs=[{title:'Dilaw - Maki',artist:'Maki • OPM',vid:'3Yc6z6r8C5w',img:'https://i.ytimg.com/vi/3Yc6z6r8C5w/hqdefault.jpg',lyrics:['Ikaw ang dilaw na araw sa umaga','Ikaw ang dahilan ng aking saya','Kahit malayo ka, ramdam kita','Ikaw lang talaga']},{title:'Raining in Manila - Lola Amour',artist:'Lola Amour',vid:'w8nT3v_1xZ4',img:'https://i.ytimg.com/vi/w8nT3v_1xZ4/hqdefault.jpg',lyrics:["It's been raining in Manila, hindi ka ba nilalamig?",'Nasan ka man ngayon, sana may kumakalinga','Umuulan pa rin, parang luha ko','Miss na miss na kita']}];
 function onYouTubeIframeAPIReady(){ytPlayer=new YT.Player('ytPlayer',{height:'170',width:'100%',videoId:songs[0].vid,playerVars:{playsinline:1,controls:1},events:{onReady:()=>{ytReady=true},onStateChange:(e)=>{if(e.data==YT.PlayerState.PLAYING){isPlaying=true;document.getElementById('playBtn').textContent='⏸️';if(karaokeOn) startKaraoke();}if(e.data==YT.PlayerState.PAUSED){isPlaying=false;document.getElementById('playBtn').textContent='▶️';stopKaraoke();}if(e.data==YT.PlayerState.ENDED){nextSong();}}});}
-function doLogin(){myName=document.getElementById('regName').value.trim()||'Guest';document.getElementById('myName').textContent=myName;document.getElementById('authModal').classList.remove('show');loadRooms();}
-function loadRooms(){document.getElementById('roomList').innerHTML=rooms.map(r=>`<div class="card" onclick="joinRoom('${r.name}')"><img src="https://i.pravatar.cc/100?img=12"><div><h4>${r.name}</h4><p>ID:${r.id} • Host: ${r.host} • 📺 YouTube ON</p></div><span class="live">● LIVE</span></div>`).join('')}
-function joinRoom(name){document.getElementById('roomName').textContent=name;document.getElementById('home').style.display='none';document.getElementById('party').classList.add('active');renderSeats();addChat('System','Welcome '+myName+'!');}
-function renderSeats(){let all=[{name:myName+' (You)',img:'https://i.pravatar.cc/100?img=5',me:true},...usersInRoom];document.getElementById('seats').innerHTML=all.map(u=>`<div><div class="seat">${u.img?`<img src="${u.img}">`:u.name[0]}</div><div style="font-size:11px;text-align:center">${u.name}</div></div>`).join('')}
+function doLogin(){myName=document.getElementById('regName').value.trim()||'Guest';document.getElementById('myName').textContent=myName;document.getElementById('topupName').textContent=myName;document.getElementById('authModal').classList.remove('show');loadRooms();updateStats();}
+function loadRooms(){document.getElementById('roomList').innerHTML=DB.rooms.map(r=>`<div class="card" onclick="joinRoom('${r.name}')"><img src="https://i.pravatar.cc/100?img=12"><div><h4>${r.name}</h4><p>ID:${r.id} • Host: ${r.host} • ${r.users} users</p></div><span class="live">● LIVE</span></div>`).join('')}
+function joinRoom(name){document.getElementById('roomName').textContent=name;document.getElementById('home').style.display='none';document.getElementById('party').classList.add('active');renderSeats();}
+function renderSeats(){let all=[{name:myName+' (You)',img:'https://i.pravatar.cc/100?img=5'},...DB.users.slice(0,3)];document.getElementById('seats').innerHTML=all.map(u=>`<div><div class="seat"><img src="${u.img}"></div><div style="font-size:11px;text-align:center">${u.name}</div></div>`).join('')}
 function openMusic(){renderSongs();document.getElementById('musicModal').classList.add('show')}
 function closeMusic(){document.getElementById('musicModal').classList.remove('show')}
 function renderSongs(){let q=(document.getElementById('searchSong').value||'').toLowerCase();let list=songs.filter(s=>(s.title+s.artist).toLowerCase().includes(q));document.getElementById('songList').innerHTML=list.map(s=>{let idx=songs.indexOf(s);return `<div class="song-item" onclick="playSong(${idx})"><img src="${s.img}"><div style="flex:1"><b style="font-size:13px">${s.title}</b><p style="font-size:11px;color:#888">${s.artist}</p></div><span>▶️</span></div>`}).join('')}
-function playSong(idx){currentSongIdx=idx;let s=songs[idx];if(ytPlayer&&ytReady) ytPlayer.loadVideoById(s.vid);document.getElementById('songTitle').textContent=s.title;document.getElementById('songArtist').textContent=s.artist;document.getElementById('songImg').src=s.img;isPlaying=true;document.getElementById('playBtn').textContent='⏸️';addChat('System','📺 Now Playing: '+s.title);if(karaokeOn) startKaraoke();closeMusic();}
+function playSong(idx){currentSongIdx=idx;let s=songs[idx];if(ytPlayer&&ytReady) ytPlayer.loadVideoById(s.vid);document.getElementById('songTitle').textContent=s.title;document.getElementById('songArtist').textContent=s.artist;document.getElementById('songImg').src=s.img;isPlaying=true;document.getElementById('playBtn').textContent='⏸️';if(karaokeOn) startKaraoke();closeMusic();}
 function togglePlay(){if(!ytPlayer) return;if(isPlaying) ytPlayer.pauseVideo();else ytPlayer.playVideo();}
 function prevSong(){playSong((currentSongIdx-1+songs.length)%songs.length)}
 function nextSong(){playSong((currentSongIdx+1)%songs.length)}
 function changeVolume(v){if(ytPlayer) ytPlayer.setVolume(parseInt(v))}
 function searchYouTube(){let q=document.getElementById('searchSong').value.trim();if(!q) return;window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(q),'_blank')}
-function searchYouTubeFromChat(){let q=document.getElementById('chatInput').value.trim();if(!q) return;document.getElementById('searchSong').value=q;openMusic();document.getElementById('chatInput').value=''}
-function addYouTubeLink(){let link=document.getElementById('ytLink').value.trim();if(!link) return;let vid='';if(link.includes('v=')) vid=link.split('v=')[1].split('&')[0];else if(link.includes('youtu.be/')) vid=link.split('youtu.be/')[1].split('?')[0];else vid=link;songs.push({title:prompt('Pangalan ng kanta?')||'YouTube Song',artist:'Added by '+myName,vid:vid,img:'https://i.ytimg.com/vi/'+vid+'/hqdefault.jpg',lyrics:['Kanta mo na to!','Sabayan mo na!']});renderSongs();document.getElementById('ytLink').value='';}
-function toggleKaraoke(){karaokeOn=!karaokeOn;document.getElementById('karaokeBtn').textContent=karaokeOn?'🎤 KARAOKE ON':'🎤 KARAOKE OFF';document.getElementById('karaokeBox').style.display=karaokeOn?'block':'none';if(karaokeOn){if(isPlaying) startKaraoke();}else{stopKaraoke();}renderSeats();}
+function addYouTubeLink(){let link=document.getElementById('ytLink').value.trim();if(!link) return;let vid='';if(link.includes('v=')) vid=link.split('v=')[1].split('&')[0];else if(link.includes('youtu.be/')) vid=link.split('youtu.be/')[1].split('?')[0];else vid=link;songs.push({title:prompt('Pangalan ng kanta?')||'YouTube Song',artist:'Added by '+myName,vid:vid,img:'https://i.ytimg.com/vi/'+vid+'/hqdefault.jpg',lyrics:['Kanta mo na to!','Sabayan mo na!']});renderSongs();}
+function toggleKaraoke(){karaokeOn=!karaokeOn;document.getElementById('karaokeBtn').textContent=karaokeOn?'🎤 KARAOKE ON':'🎤 KARAOKE OFF';document.getElementById('karaokeBox').style.display=karaokeOn?'block':'none';if(karaokeOn&&isPlaying) startKaraoke();else stopKaraoke();}
 function startKaraoke(){stopKaraoke();let s=songs[currentSongIdx];let idx=0;function show(){if(!karaokeOn||!isPlaying) return;document.getElementById('karaokeLine1').textContent=s.lyrics[idx%s.lyrics.length];document.getElementById('karaokeLine2').textContent=s.lyrics[(idx+1)%s.lyrics.length];karaokeScore+=90;document.getElementById('karaokeScore').textContent=karaokeScore;idx++;}show();karaokeTimer=setInterval(show,3500);}
 function stopKaraoke(){if(karaokeTimer) clearInterval(karaokeTimer)}
 async function toggleMic(){let btn=document.getElementById('micBtn');if(!isMicOn){try{await navigator.mediaDevices.getUserMedia({audio:true});isMicOn=true;btn.className='ctrl mic-on';}catch(e){alert('Allow mo Mic!');}}else{isMicOn=false;btn.className='ctrl mic-off';}}
-function sendChat(){let inp=document.getElementById('chatInput');if(!inp.value.trim())return;addChat(myName,inp.value);inp.value=''}
-function addChat(u,m){let d=document.createElement('div');d.className='msg';d.innerHTML='<b>'+u+':</b> '+m;document.getElementById('chatBox').appendChild(d)}
+function sendChat(){let inp=document.getElementById('chatInput');if(!inp.value.trim())return;let d=document.createElement('div');d.className='msg';d.innerHTML='<b>'+myName+':</b> '+inp.value;document.getElementById('chatBox').appendChild(d);inp.value=''}
 function leaveRoom(){if(ytPlayer) ytPlayer.pauseVideo();isPlaying=false;stopKaraoke();document.getElementById('party').classList.remove('active');document.getElementById('home').style.display='flex';loadRooms()}
-loadRooms();
+function openTopup(){document.getElementById('topupModal').classList.add('show')}
+function closeTopup(){document.getElementById('topupModal').classList.remove('show')}
+function selectTopup(el,coins,price){document.querySelectorAll('.topup-card').forEach(c=>c.classList.remove('sel'));el.classList.add('sel');selectedCoins=coins;selectedPrice=price;document.getElementById('selectedTopup').textContent=coins.toLocaleString()+' coins - ₱'+price;}
+function confirmPayment(){if(!selectedCoins) return alert('Pili ka muna ng package!');let ref=document.getElementById('mayaRef').value.trim();let sender=document.getElementById('mayaSender').value.trim();if(!ref||!sender) return alert('Lagay mo Ref Number at Maya Name mo!');DB.payments.unshift({id:Date.now(),user:myName,sender:sender,ref:ref,coins:selectedCoins,price:selectedPrice,time:new Date().toLocaleString(),status:'PENDING'});save();closeTopup();alert('✅ PAYMENT SENT! Boss Albert na bahala mag-verify!');}
+function buyVip(){selectedCoins=1000;selectedPrice=299;document.getElementById('selectedTopup').textContent='VIP - 1,000 coins - ₱299';alert('👑 VIP ₱299 - Bayaran mo via Maya QR: ALBERT RICAFORT @b226!');openTopup();}
+function openAdminLogin(){document.getElementById('loginModal').classList.add('show')}
+function closeLogin(){document.getElementById('loginModal').classList.remove('show')}
+function doLoginAdmin(){if(document.getElementById('uName').value==='admin' && document.getElementById('uPass').value==='1234'){closeLogin();document.getElementById('home').style.display='none';document.getElementById('party').classList.remove('active');document.getElementById('admin').classList.add('active');renderAdmin();}else{document.getElementById('loginError').style.display='block'}}
+function logoutAdmin(){document.getElementById('admin').classList.remove('active');document.getElementById('home').style.display='flex';loadRooms()}
+function backToHome(){document.getElementById('admin').classList.remove('active');document.getElementById('home').style.display='flex';loadRooms()}
+function switchTab(t){currentTab=t;document.querySelectorAll('.a-tabs button').forEach(b=>b.classList.remove('on'));document.getElementById('tab'+t.charAt(0).toUpperCase()+t.slice(1)).classList.add('on');renderAdmin()}
+function renderAdmin(){let box=document.getElementById('adminContent');if(currentTab==='payments'){let pending=DB.payments.filter(p=>p.status==='PENDING');box.innerHTML=`<div style="background:#FFEAEA;padding:12px;border-radius:14px;margin-bottom:10px"><b>⏳ ${pending.length} Pending Payment - I-verify mo boss!</b><p style="font-size:12px;color:#666">Check mo muna Maya mo kung pumasok na pera, bago mo pindutin VERIFY!</p></div>`+DB.payments.map(p=>`<div class="a-card" style="border-left:4px solid ${p.status==='PENDING'?'#FF3B30':p.status==='VERIFIED'?'#00A651':'#999'}"><div class="a-card-top"><div class="info"><b>${p.user} - ${p.status==='PENDING'?'⏳ PENDING':p.status==='VERIFIED'?'✅ VERIFIED':'❌ REJECTED'}</b><p>👤 Maya Name: ${p.sender}<br>🔖 Ref: ${p.ref}<br>🪙 ${p.coins.toLocaleString()} coins - ₱${p.price}<br>🕒 ${p.time}</p></div></div>${p.status==='PENDING'?`<div style="display:flex;gap:6px;margin-top:10px"><button class="btn btn-verify" style="flex:1" onclick="verifyPayment(${p.id})">✅ VERIFY + GIVE COINS</button><button class="btn btn-reject" onclick="rejectPayment(${p.id})">❌ Reject</button></div>`:''}</div>`).join('');}else if(currentTab==='users'){box.innerHTML=DB.users.map(u=>`<div class="a-card"><div class="a-card-top"><img src="${u.img}"><div class="info"><b>${u.name} ${u.vip?'<span class="vip-badge">👑 VIP</span>':''}</b><p>🪙 ${u.coins.toLocaleString()} coins • ${u.status}</p></div><button class="btn btn-kick" onclick="kickUser(${u.id})">Kick</button><button class="btn btn-ban" onclick="banUser(${u.id})">Ban</button></div><div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap"><button class="btn btn-coin" onclick="openCoinModal(${u.id})">🪙 +/- Coins</button><button class="btn btn-coin" onclick="addCoinsFast(${u.id},1000)">+1K</button><button class="btn btn-minus" onclick="minusCoinsFast(${u.id},500)">-500</button><button class="btn ${u.vip?'btn-vip-off':'btn-vip'}" onclick="toggleVip(${u.id})">${u.vip?'Remove VIP':'👑 Make VIP'}</button></div></div>`).join('');}else if(currentTab==='rooms'){box.innerHTML=DB.rooms.map((r,i)=>`<div class="a-card"><div class="a-card-top"><div class="info"><b>${r.name}</b><p>ID:${r.id} • Host: ${r.host} • ${r.users} users</p></div><button class="btn" style="background:#007AFF;color:#fff" onclick="editRoom(${i})">Edit</button><button class="btn" style="background:#eee" onclick="deleteRoom(${i})">🗑️</button></div></div>`).join('');}else if(currentTab==='vip'){box.innerHTML=DB.users.map(u=>`<div class="a-card"><div class="a-card-top"><img src="${u.img}"><div class="info"><b>${u.name} ${u.vip?'<span class="vip-badge">👑 VIP</span>':'FREE'}</b><p>🪙 ${u.coins.toLocaleString()}</p></div><button class="btn ${u.vip?'btn-vip-off':'btn-vip'}" onclick="toggleVip(${u.id})">${u.vip?'Remove VIP':'👑 Give VIP'}</button></div></div>`).join('');}else{box.innerHTML=`<div style="background:#fff;border-radius:14px;padding:14px;margin-bottom:12px"><h3>➕ Create New Room</h3><input id="newRoomName" placeholder="Room Name" style="width:100%;padding:10px;margin:8px 0;border:1px solid #ddd;border-radius:10px"><button class="btn btn-add" onclick="createRoom()">Create Room ✅</button></div><div style="background:#fff;border-radius:14px;padding:14px;margin-bottom:12px"><h3>🪙 Give Coins to ALL</h3><input id="allCoinAmount" type="number" placeholder="Amount" style="width:100%;padding:10px;margin:8px 0;border:1px solid #ddd;border-radius:10px"><button class="btn btn-add" onclick="giveAllCoins()">Give to All ✅</button></div><div style="background:#fff;border-radius:14px;padding:14px"><h3>📢 Announcement</h3><input id="announceText" placeholder="Type announcement..." style="width:100%;padding:10px;margin:8px 0;border:1px solid #ddd;border-radius:10px"><button class="btn btn-add" onclick="sendAnnounce()">Send to All 📣</button></div>`;}updateStats();}
+function verifyPayment(id){let p=DB.payments.find(x=>x.id===id);if(!confirm('Na-check mo na ba Maya mo boss?\nUser: '+p.user+'\nRef: '+p.ref+'\nAmount: ₱'+p.price)) return;p.status='VERIFIED';let u=DB.users.find(x=>x.name===p.user);if(u) u.coins+=p.coins;else DB.users.push({id:Date.now(),name:p.user,coins:p.coins,vip:false,img:'https://i.pravatar.cc/100?img=5',status:'Online'});if(p.coins>=10000){let uu=DB.users.find(x=>x.name===p.user);if(uu) uu.vip=true;}DB.revenue+=p.price;DB.coinsGiven+=p.coins;if(p.user===myName) myCoins+=p.coins;save();renderAdmin();alert('✅ VERIFIED! +'+p.coins+' coins kay '+p.user+'!');}
+function rejectPayment(id){if(!confirm('Reject mo?')) return;DB.payments.find(x=>x.id===id).status='REJECTED';save();renderAdmin();}
+function openCoinModal(id){let amt=prompt('Ilang coins? ex: 1000 o -500');if(!amt) return;let n=parseInt(amt);let u=DB.users.find(x=>x.id===id);u.coins=Math.max(0,u.coins+n);if(n>0) DB.coinsGiven+=n;save();renderAdmin();}
+function addCoinsFast(id,amt){let u=DB.users.find(x=>x.id===id);u.coins+=amt;DB.coinsGiven+=amt;save();renderAdmin();}
+function minusCoinsFast(id,amt){let u=DB.users.find(x=>x.id===id);u.coins=Math.max(0,u.coins-amt);save();renderAdmin();}
+function toggleVip(id){let u=DB.users.find(x=>x.id===id);u.vip=!u.vip;if(u.vip) u.coins+=500;save();renderAdmin();}
+function kickUser(id){DB.users=DB.users.filter(u=>u.id!==id);save();renderAdmin();}
+function banUser(id){DB.users=DB.users.filter(u=>u.id!==id);save();renderAdmin();}
+function deleteRoom(i){if(confirm('Delete this room?')){DB.rooms.splice(i,1);save();loadRooms();renderAdmin();}}
+function editRoom(i){let n=prompt('New room name:',DB.rooms[i].name);if(n){DB.rooms[i].name=n;save();loadRooms();renderAdmin();}}
+function createRoom(){let n=document.getElementById('newRoomName').value;if(!n) return alert('Lagyan mo pangalan!');DB.rooms.push({id:'19347'+(55+DB.rooms.length),name:n,host:'ABA',users:0});save();loadRooms();switchTab('rooms');}
+function giveAllCoins(){let amt=parseInt(document.getElementById('allCoinAmount').value);if(!amt) return alert('Lagyan mo amount!');DB.users.forEach(u=>u.coins+=amt);DB.coinsGiven+=amt*DB.users.length;save();renderAdmin();}
+function sendAnnounce(){let t=document.getElementById('announceText').value;if(!t) return alert('Type ka muna!');alert('📣 Announcement sent: '+t);}
+loadRooms();updateStats();
 </script>
 </body>
 </html>
